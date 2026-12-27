@@ -26,51 +26,19 @@ OCCTBIM is a free-to-use desktop CAD/BIM software system built on the OpenCASCAD
 
 OCCTBIM organizes its modules into a layered dependency structure so upper UI and workflow layers remain decoupled from geometric calculation and storage backends:
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                           Presentation Layer                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │  MainWindow  │  │    Ribbon    │  │   Docking    │  │   Dialogs   │  │
-│  │     (UI)     │  │  Interface   │  │    Panels    │  │             │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     │
-                                     ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                           Application Layer                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │    Action    │  │     Tool     │  │ Command Undo │  │    Event    │  │
-│  │    System    │  │    System    │  │ Transactions │  │  Handlers   │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     │
-                                     ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                             Business Layer                              │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │   Document   │  │  Data Model  │  │  Entity /    │  │  Style /    │  │
-│  │  Management  │  │              │  │  Layer Mgr   │  │  Block Mgr  │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└────────────────────────────────────┬────────────────────────────────────┘
-                                     │
-                                     ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│                               Core Layer                                │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │    Entity    │  │  ExtendData  │  │   Viewport   │  │  Geometry   │  │
-│  │    System    │  │    System    │  │  Rendering   │  │ Calculation │  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└──────────────────▲───────────────────────────────────┬──────────────────┘
-                   │                                   │
-                   │                                   ▼
-┌───────────────────────────────────┐ ┌───────────────────────────────────┐
-│      Professional Extensions      │ │       Infrastructure Layer        │
-│  ┌──────────────┐ ┌────────────┐  │ │  ┌──────────────┐ ┌────────────┐  │
-│  │     BIM      │ │   HVAC /   │  │ │  │   Data IO    │ │OpenCASCADE │  │
-│  │  Foundation  │ │ Pipe / PID │  │ │  │SQLite / JSON │ │   7.9.x    │  │
-│  │   (Ports)    │ │ Structure  │  │ │  │   / Utils    │ │  Qt 5.14.x │  │
-│  └──────────────┘ └────────────┘  │ │  └──────────────┘ └────────────┘  │
-└───────────────────────────────────┘ └───────────────────────────────────┘
+```mermaid
+flowchart TB
+    UI["Qt desktop UI"]
+    App["Actions, tools, commands"]
+    Domain["Documents, entities, layers"]
+    Core["Geometry and view core"]
+    BIM["BIM ports and disciplines"]
+    Infra["OCCT, SQLite, JSON"]
+    UI --> App
+    App --> Domain
+    Domain --> Core
+    BIM --> Core
+    Core --> Infra
 ```
 
 ### Technology Stack
