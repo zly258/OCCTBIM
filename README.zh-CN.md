@@ -1,6 +1,6 @@
 <h1 align="center">OCCTBIM</h1>
 
-<p align="center">基于 OpenCASCADE 几何内核的 CAD/BIM 建模平台，提供 2D/3D 绘图建模、专业 BIM 模块与分层可扩展架构。</p>
+<p align="center"><b>桌面 CAD/BIM 一体化平台：二维制图、三维实体、管道、暖通、钢结构与 PID，提供 Windows/Linux 发行包及双语架构文档。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

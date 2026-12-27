@@ -1,6 +1,6 @@
 <h1 align="center">OCCTBIM</h1>
 
-<p align="center">OpenCASCADE-based CAD/BIM modeling platform with 2D/3D drafting, professional BIM modules, and a layered extensible architecture.</p>
+<p align="center"><b>Draft, model and explore CAD/BIM workflows in one desktop platform: piping, HVAC, steel and P&amp;ID modules, Windows/Linux releases and bilingual architecture documentation.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
